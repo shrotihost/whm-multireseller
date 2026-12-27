@@ -38,20 +38,61 @@ curl -fsSL https://raw.githubusercontent.com/shrotihost/whm-multireseller/main/i
 
 Then open **Shroti MultiReseller** in WHM, run the wizard, and paste your license key. Your plan (Free, Standard or Pro) decides which features switch on. It is one plugin for everyone, not separate downloads.
 
-## The problem it solves
+## The problems it solves
 
-Plain WHM gives you one level of resellers. You cannot let a reseller create their own resellers, so a real reseller chain, the kind white-label hosts and agencies actually sell, has to be run by hand or not at all. Limits are per account, not pooled. Branding is all or nothing. Moving a reseller in from another server is a manual slog.
+Hosts and resellers everywhere run into the same walls with plain WHM. These are the ones we built this plugin to remove.
 
-Shroti MultiReseller adds the missing levels and runs them safely, with the host always in control.
+### 1. Resellers can move their own clients, without root
+
+Changing hosts usually means waiting for someone with root access: the new host has to do the move, and the old host often will not help. Resellers get stuck, or lose clients on the way.
+
+| | Usual way | With Shroti MultiReseller |
+|---|---|---|
+| **Root on the old server** | Usually needed to move a whole reseller | **Not needed** |
+| **Root on the new server** | Needed for the move | **Not needed by the reseller.** The host installs the plugin once and allows transfers |
+| **What the reseller needs** | A support ticket and a wait | Their old login: a WHM reseller login (Master and above) brings all its clients, a cPanel login brings one account |
+| **Who can do it** | The host | The host and every reseller the host allows |
+
+The reseller opens **Transfers** in their own WHM, enters the old login and sees a plan before anything is copied. Then the plugin:
+
+- copies files, databases, email and settings, and checks the copy against the old account;
+- warns when a database name has to change, and lists the files that use it;
+- counts the clients the old login cannot see, so nobody is left behind without anyone noticing;
+- switches DNS where it can, with an undo, and says what to change by hand where it cannot;
+- suspends the old account only when a person confirms it and the checks pass. It never deletes anything there.
+
+Transfers are part of the Pro plan. The old server must run cPanel and allow that login to make backups or read its files.
+
+> **Where this stands:** transfers are built and pass our automated tests. Testing against other hosts' servers is still to come before the public release.
+
+### 2. More than one level of resellers
+
+Plain WHM stops at one level. Here a reseller can have resellers of their own: Apex, Super Alpha, Alpha, Master and Reseller, in one tree, with the host always in control.
+
+### 3. Resellers handing out more than they bought
+
+Limits in WHM are set account by account. Here each reseller gets one pool of accounts, disk and bandwidth that covers everyone below them, so they cannot give away more than you allowed.
+
+### 4. One busy client slowing down everyone
+
+On CloudLinux servers you decide how much CPU, memory and I/O each reseller may give a client. The limits are enforced, and higher levels can be sold as an upgrade.
+
+### 5. Billing and server that do not match
+
+Selling several reseller levels from WHMCS normally means manual work. One WHMCS module creates, upgrades, suspends and unsuspends at the right level, including accounts that were suspended directly in WHM. The module comes with every plan; reseller plans can be sold from Standard up.
+
+### 6. Customers seeing someone else's brand
+
+Each reseller can show their own logo and colours to their own customers, and never another reseller's.
 
 ## Features
 
 |  |  |
 |---|---|
-| **Four levels, one tree** | Super Alpha &rarr; Alpha &rarr; Master &rarr; Reseller. Each level sells the level below it, and only what you allow. |
+| **Five levels, one tree** | Apex &rarr; Super Alpha &rarr; Alpha &rarr; Master &rarr; Reseller. Each level sells the level below it, and only what you allow. |
 | **Pooled limits you control** | Give each reseller a pool of accounts, disk and bandwidth, and decide per resource whether it may be oversold. A reseller can never hand out more than they were given. |
 | **Per-level branding** | Every reseller gets their own logo and colours on their own customers' pages. Your customers never see another reseller's brand. |
-| **One-click migration** | Bring a reseller and all their accounts in from another server. Files, email, databases and the DNS switch, with a safe cut-over and rollback. |
+| **Self-service migration** | Resellers bring their own clients in from another server, with no root login on the old server. Files, email, databases and the DNS switch, with checks and an undo. |
 | **CloudLinux limits** | Sell CloudLinux resource levels per reseller, enforced, never raised without a paid seat. |
 | **A WHMCS module** | One module for the host and every reseller level: orders, upgrades, suspensions and one-click login, all checked against the real tree. |
 | **Wizard and CLI** | Install from the shell, configure from a guided wizard in WHM. |
@@ -85,8 +126,8 @@ One plugin, one license key. The key decides which features switch on. These are
 | Plan | Launch price |
 |:---|:---:|
 | **Free** | &#8377;0 |
-| **Standard** | &#8377;299 / month |
-| **Pro** | &#8377;499 / month |
+| **Standard** | &#8377;399 / month |
+| **Pro** | &#8377;999 / month |
 
 </div>
 
